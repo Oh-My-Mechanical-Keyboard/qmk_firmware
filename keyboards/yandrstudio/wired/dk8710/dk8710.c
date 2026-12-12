@@ -3,6 +3,11 @@
 
 #include "dk8710.h"
 
+bool yr_factory_test = false;
+uint32_t rgb_t_itv = 1000;
+uint32_t rgb_t_timer = 0;
+uint8_t rgb_t_pos = 0;
+uint8_t rgb_t_v = 20;
 
 const is31_led PROGMEM g_is31_leds[RGB_MATRIX_LED_COUNT] = {
 /* Each AW20216 channel is controlled by a register at some offset between 0x00
@@ -132,3 +137,25 @@ led_config_t g_led_config = {
 
     }
 };
+
+
+bool rgb_matrix_indicators_advanced_kb(uint8_t led_min, uint8_t led_max) {
+    if (rgb_t_timer == 0) rgb_t_timer = timer_read32();
+    if (timer_elapsed32(rgb_t_timer) > rgb_t_itv) {
+        rgb_t_timer = timer_read32();
+        rgb_t_pos = (rgb_t_pos + 1) % 3;
+    }
+    switch (rgb_t_pos) {
+        case 0:
+            rgb_matrix_set_color_all(rgb_t_v, 0, 0);
+            break;
+        case 1:
+            rgb_matrix_set_color_all(0, rgb_t_v, 0);
+            break;
+        case 2:
+            rgb_matrix_set_color_all(0, 0, rgb_t_v);
+        default:
+            break;
+    }
+    return true;
+}

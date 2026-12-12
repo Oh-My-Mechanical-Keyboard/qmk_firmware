@@ -17,9 +17,10 @@
 /* COL2ROW or ROW2COL */
 #define DIODE_DIRECTION ROW2COL
 
-//                        0    1    2    3    4   5   6    7   8   9   10  11  12   13
-#define MATRIX_COL_PINS { B12, B13, B14, B15, A8, A9, A15, B3, B4, B5, B8, B9, C13, A0}
-#define MATRIX_ROW_PINS { A1,  A2,  A3,  A4,  A5, A6, A7 }
+//                        0    1    2    3    4    5    6    7    8    9   10  11  12   13
+// #define MATRIX_COL_PINS { B12, B13, B14, B15, A8, A9, A15, B3, B4, B5, B8, B9, C13, A0}
+#define MATRIX_COL_PINS { B0,  B1,  B2,  B10, B11, B12, B13, B14, B15, A8, A9, A10, B3, B4}
+#define MATRIX_ROW_PINS { A1,  A2,  A3,  A4,  A5,  A6, A7 }
 
 // row2col
 

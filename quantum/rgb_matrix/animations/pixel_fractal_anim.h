@@ -26,13 +26,13 @@ static bool PIXEL_FRACTAL(effect_params_t* params) {
     RGB_MATRIX_USE_LIMITS(led_min, led_max);
 
     if (g_rgb_timer > wait_timer) {
-        rgb_t rgb = rgb_matrix_hsv_to_rgb(rgb_matrix_config.hsv);
+        RGB rgb = rgb_matrix_hsv_to_rgb(rgb_matrix_config.hsv);
         uint8_t rgb_index = 0;
         for (uint8_t h = 0; h < MATRIX_ROWS; ++h) {
             // Light and copy columns outward
             for (uint8_t l = 0; l < MID_COL - 1; ++l) {
                 rgb_index = g_led_config.matrix_co[h][l];
-                rgb_t index_rgb = led[h][l] ? (rgb_t){rgb.r, rgb.g, rgb.b} : (rgb_t){0, 0, 0};
+                RGB index_rgb = led[h][l] ? (RGB){rgb.r, rgb.g, rgb.b} : (RGB){0, 0, 0};
                 if (led_min <= rgb_index && rgb_index < led_max && HAS_ANY_FLAGS(g_led_config.flags[g_led_config.matrix_co[h][l]], params->flags)) {
                     rgb_matrix_set_color(g_led_config.matrix_co[h][l], index_rgb.r, index_rgb.g, index_rgb.b);
                 }
@@ -45,7 +45,7 @@ static bool PIXEL_FRACTAL(effect_params_t* params) {
 
             // Light both middle columns
             rgb_index = g_led_config.matrix_co[h][MID_COL - 1];
-            rgb_t index_rgb = led[h][MID_COL - 1] ? (rgb_t){rgb.r, rgb.g, rgb.b} : (rgb_t){0, 0, 0};
+            RGB index_rgb = led[h][MID_COL - 1] ? (RGB){rgb.r, rgb.g, rgb.b} : (RGB){0, 0, 0};
             if (led_min <= rgb_index && rgb_index < led_max && HAS_ANY_FLAGS(g_led_config.flags[g_led_config.matrix_co[h][MID_COL - 1]], params->flags)) {
                 rgb_matrix_set_color(g_led_config.matrix_co[h][MID_COL - 1], index_rgb.r, index_rgb.g, index_rgb.b);
             }
